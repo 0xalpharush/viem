@@ -1,5 +1,39 @@
 # viem
 
+## 2.58.14
+
+### Patch Changes
+
+- [#5843](https://github.com/wevm/viem/pull/5843) [`cf17a9f56d2b91f5c6364ddb12532c29090b1e6d`](https://github.com/wevm/viem/commit/cf17a9f56d2b91f5c6364ddb12532c29090b1e6d) Thanks [@jxom](https://github.com/jxom)! - Improved `decodeFunctionData`, `decodeErrorResult`, `decodeEventLog`, and `getAbiItem` (by selector) performance by indexing ABI items by selector once per ABI instead of formatting every item on each call.
+
+- [#5831](https://github.com/wevm/viem/pull/5831) [`8c6d6939293a1aaea3143cbe1561d2c0c3a285b5`](https://github.com/wevm/viem/commit/8c6d6939293a1aaea3143cbe1561d2c0c3a285b5) Thanks [@jxom](https://github.com/jxom)! - Added `getBlockAccessList` action for [EIP-7928](https://eips.ethereum.org/EIPS/eip-7928) block access lists (`eth_getBlockAccessList`).
+
+- [#5820](https://github.com/wevm/viem/pull/5820) [`9b2b46a8bf3492cd90188dd6ac5743864c5bc9f3`](https://github.com/wevm/viem/commit/9b2b46a8bf3492cd90188dd6ac5743864c5bc9f3) Thanks [@Olexandr88](https://github.com/Olexandr88)! - Matched function, error, and event selectors case-insensitively in `decodeFunctionData`, `decodeErrorResult`, `decodeEventLog`, `parseEventLogs`, and `getAbiItem`.
+
+- [#5814](https://github.com/wevm/viem/pull/5814) [`0d7f67e696745c23a83a4d9eddc33d68a8db0f89`](https://github.com/wevm/viem/commit/0d7f67e696745c23a83a4d9eddc33d68a8db0f89) Thanks [@mortezashojaei](https://github.com/mortezashojaei)! - Fixed `getEnsAvatar` replacing only the first `{id}` placeholder of ERC-1155 and ERC-721 metadata URIs.
+
+- [#5829](https://github.com/wevm/viem/pull/5829) [`36d4a20688dee4fc9db7caa5fd15cf293a6b4859`](https://github.com/wevm/viem/commit/36d4a20688dee4fc9db7caa5fd15cf293a6b4859) Thanks [@azharpratama](https://github.com/azharpratama)! - Fixed `parseEventLogs` matching indexed `string` and `bytes` topic hashes case-insensitively when log topics contain uppercase hex.
+
+- [#5830](https://github.com/wevm/viem/pull/5830) [`5ca3fe6858527982199ee4b0be99858b757fe23f`](https://github.com/wevm/viem/commit/5ca3fe6858527982199ee4b0be99858b757fe23f) Thanks [@mortezashojaei](https://github.com/mortezashojaei)! - Fixed `contract.estimateGas` from `getContract` throwing a `TypeError` when the contract has only a Public Client and no `account` is passed.
+
+- [#5834](https://github.com/wevm/viem/pull/5834) [`66cec7a752104570ad4f3a9461838d7f7c2f2578`](https://github.com/wevm/viem/commit/66cec7a752104570ad4f3a9461838d7f7c2f2578) Thanks [@jxom](https://github.com/jxom)! - Fixed `parseEventLogs` silently dropping every log when `args` filtered on a `tuple` or array parameter, indexed or not.
+
+- [#5821](https://github.com/wevm/viem/pull/5821) [`4bdc772389a0ad156c50aa4204016298311bde1f`](https://github.com/wevm/viem/commit/4bdc772389a0ad156c50aa4204016298311bde1f) Thanks [@whatsgood200](https://github.com/whatsgood200)! - Fixed `parseTransaction` from `viem/op-stack` accepting deposit transaction integers with leading zero bytes or wider than 256 bits.
+
+- [#5812](https://github.com/wevm/viem/pull/5812) [`50c8a1d373473f25361ba5d07af00ce3031ed456`](https://github.com/wevm/viem/commit/50c8a1d373473f25361ba5d07af00ce3031ed456) Thanks [@HereForTheTechNFT](https://github.com/HereForTheTechNFT)! - Fixed `stateOverride` dropping an empty `state` (`state: []`), which clears the account storage, and not throwing `StateAssignmentConflictError` when it is set with `stateDiff`.
+
+- [#5818](https://github.com/wevm/viem/pull/5818) [`987fb311af9e28f8d8d60464f1695e396a2cb1db`](https://github.com/wevm/viem/commit/987fb311af9e28f8d8d60464f1695e396a2cb1db) Thanks [@mortezashojaei](https://github.com/mortezashojaei)! - Fixed `prepareUserOperation`, `sendUserOperation`, `estimateUserOperationGas`, and the ERC-7821 `execute`, `executeBatches`, `encodeCalls`, `encodeExecuteData`, and `encodeExecuteBatchesData` dropping a call's `dataSuffix`.
+
+- [#5826](https://github.com/wevm/viem/pull/5826) [`33fdd634d54c92a2e3fb2629e4c6affbd46618c5`](https://github.com/wevm/viem/commit/33fdd634d54c92a2e3fb2629e4c6affbd46618c5) Thanks [@gomesalexandre](https://github.com/gomesalexandre)! - Fixed `decodeEventLog` decoding a log against the wrong event when an ABI held several events sharing a selector, such as the ERC-20 and ERC-721 `Transfer`.
+
+- [#5825](https://github.com/wevm/viem/pull/5825) [`3a1f64aae49d6761710ecb7a28053a4550010e6a`](https://github.com/wevm/viem/commit/3a1f64aae49d6761710ecb7a28053a4550010e6a) Thanks [@gomesalexandre](https://github.com/gomesalexandre)! - Fixed `createSiweMessage` dropping an empty `statement` and an empty `requestId`, which EIP-4361 allows and `parseSiweMessage` already keeps.
+
+- [#5822](https://github.com/wevm/viem/pull/5822) [`17b500135e2478712b578afadff8416ab1f892f9`](https://github.com/wevm/viem/commit/17b500135e2478712b578afadff8416ab1f892f9) Thanks [@gomesalexandre](https://github.com/gomesalexandre)! - Fixed Tempo transaction receipts returning the raw hex `type` (`0x76`) instead of `tempo`.
+
+- [#5827](https://github.com/wevm/viem/pull/5827) [`9356d017408c908679c27b25e02f4cf2712abbac`](https://github.com/wevm/viem/commit/9356d017408c908679c27b25e02f4cf2712abbac) Thanks [@zpoken-dev](https://github.com/zpoken-dev)! - Fixed `parseTransaction` accepting a transaction field that is an RLP list instead of a byte string, which now throws `RlpNonCanonicalError`.
+
+- [#5817](https://github.com/wevm/viem/pull/5817) [`3e8e250b79bdbdce4b49c84df0efa517a1b563b2`](https://github.com/wevm/viem/commit/3e8e250b79bdbdce4b49c84df0efa517a1b563b2) Thanks [@gomesalexandre](https://github.com/gomesalexandre)! - Fixed ZKsync transaction receipts returning the raw hex `type` (`0x71`, `0xff`) instead of `eip712` / `priority`.
+
 ## 2.58.13
 
 ### Patch Changes
